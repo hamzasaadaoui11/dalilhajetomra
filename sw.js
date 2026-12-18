@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rafiq-alharam-v8';
+const CACHE_NAME = 'rafiq-alharam-v10';
 const ASSETS = [
   './',
   './fonts.css',

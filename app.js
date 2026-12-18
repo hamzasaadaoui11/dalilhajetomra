@@ -11,12 +11,13 @@
     try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
   };
 
+  const savedSession = loadJSON('rh_session', null);
   const state = {
-    tab: 'home',
-    readerGuide: null, // 'umrah' | 'hajj' | null
-    readerIndex: 0,
-    toolsSub: 'checklist', // 'checklist' | 'prohibitions' | 'info' | 'timeline' | 'sources'
-    counterMode: 'tawaf', // 'tawaf' | 'sai'
+    tab: savedSession?.tab || 'home',
+    readerGuide: savedSession?.readerGuide || null, // 'umrah' | 'hajj' | null
+    readerIndex: typeof savedSession?.readerIndex === 'number' ? savedSession.readerIndex : 0,
+    toolsSub: savedSession?.toolsSub || 'checklist', // 'checklist' | 'prohibitions' | 'info' | 'timeline' | 'sources'
+    counterMode: savedSession?.counterMode || 'tawaf', // 'tawaf' | 'sai'
     counts: loadJSON('rh_counts', { tawaf: 0, sai: 0 }),
     completed: loadJSON('rh_done', { umrah: [], hajj: [] }),
     checklist: loadJSON('rh_checklist', {}),
@@ -24,13 +25,25 @@
     lastRead: loadJSON('rh_last', null),
     fontScale: loadJSON('rh_scale', 1),
     theme: localStorage.getItem('rh_theme') || 'light',
+    offlineReady: false,
     deferredPrompt: null
   };
+
+  function persistSession() {
+    saveJSON('rh_session', {
+      tab: state.tab,
+      readerGuide: state.readerGuide,
+      readerIndex: state.readerIndex,
+      toolsSub: state.toolsSub,
+      counterMode: state.counterMode
+    });
+  }
 
   const mainEl = document.getElementById('appMain');
   const topTitle = document.getElementById('topTitle');
   const topSub = document.getElementById('topSub');
   const backBtn = document.getElementById('backBtn');
+  const brandMark = document.querySelector('.brand-mark');
   const installModal = document.getElementById('installModal');
   const installModalBody = document.getElementById('installModalBody');
 
@@ -57,6 +70,7 @@
     state.readerIndex = Math.max(0, Math.min(index, list.length - 1));
     state.lastRead = { guide, index: state.readerIndex, title: list[state.readerIndex].shortTitle };
     saveJSON('rh_last', state.lastRead);
+    persistSession();
     render();
     mainEl.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -65,6 +79,7 @@
     state.tab = tab;
     state.readerGuide = null;
     if (toolsSub) state.toolsSub = toolsSub;
+    persistSession();
     render();
     mainEl.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -103,7 +118,9 @@
   // ============ RENDER VIEWS ============
   function renderHome() {
     topTitle.textContent = window.APP_CONFIG.brandName;
-    topSub.textContent = 'دليل العمرة والحج · يعمل بلا إنترنت';
+    topSub.textContent = state.offlineReady
+      ? 'دليل العمرة والحج · جاهز بلا إنترنت ✓'
+      : 'دليل العمرة والحج · يعمل بلا إنترنت';
     backBtn.classList.add('hidden');
 
     const umrahDone = state.completed.umrah.length;
@@ -167,7 +184,7 @@
       <div class="quick-grid">
         <button class="quick-tile" data-jump="counter">
           <div class="quick-ico tone-green">${window.ICONS.counter}</div>
-          <div><strong>عدّاد الطواف والسعي</strong><span>٧ أشواط بضغطة واحدة</span></div>
+          <div><strong>عدّاد الأشواط</strong><span>الطواف والسعي (٧)</span></div>
         </button>
         <button class="quick-tile" data-jump="tools:checklist">
           <div class="quick-ico tone-gold">${window.ICONS.checklist}</div>
@@ -366,7 +383,7 @@
     `;
 
     mainEl.querySelectorAll('.switch-btn').forEach((b) => {
-      b.addEventListener('click', () => { state.counterMode = b.dataset.mode; renderCounter(); });
+      b.addEventListener('click', () => { state.counterMode = b.dataset.mode; persistSession(); renderCounter(); });
     });
 
     document.getElementById('tapCountBtn').addEventListener('click', () => {
@@ -499,7 +516,7 @@
     `;
 
     mainEl.querySelectorAll('.sub-tab').forEach((b) => {
-      b.addEventListener('click', () => { state.toolsSub = b.dataset.sub; renderTools(); });
+      b.addEventListener('click', () => { state.toolsSub = b.dataset.sub; persistSession(); renderTools(); });
     });
 
     if (state.toolsSub === 'checklist') {
@@ -536,6 +553,7 @@
 
   function render() {
     setActiveNav(state.tab);
+    if (brandMark) brandMark.classList.toggle('hidden', !!state.readerGuide);
     if (state.readerGuide) {
       renderReader();
     } else if (state.tab === 'home') {
@@ -556,6 +574,7 @@
 
   backBtn.addEventListener('click', () => {
     state.readerGuide = null;
+    persistSession();
     render();
   });
 
@@ -613,13 +632,17 @@
     });
     navigator.serviceWorker.register('./sw.js', { scope: './' })
       .then((reg) => {
-        if (reg.active && state.tab === 'home') {
-          topSub.textContent = 'دليل العمرة والحج · جاهز بلا إنترنت ✓';
+        if (reg.active) {
+          state.offlineReady = true;
+          if (state.tab === 'home' && !state.readerGuide) {
+            topSub.textContent = 'دليل العمرة والحج · جاهز بلا إنترنت ✓';
+          }
         }
         return navigator.serviceWorker.ready;
       })
       .then(() => {
-        if (state.tab === 'home') {
+        state.offlineReady = true;
+        if (state.tab === 'home' && !state.readerGuide) {
           topSub.textContent = 'دليل العمرة والحج · جاهز بلا إنترنت ✓';
         }
       })
