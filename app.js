@@ -72,6 +72,7 @@
     saveJSON('rh_last', state.lastRead);
     persistSession();
     render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
     mainEl.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -81,6 +82,7 @@
     if (toolsSub) state.toolsSub = toolsSub;
     persistSession();
     render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
     mainEl.scrollTo({ top: 0, behavior: 'instant' });
   }
 
