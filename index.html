@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>رفيق الحرم — دليل العمرة والحج</title>
+  <meta name="description" content="دليل العمرة والحج خطوة بخطوة مع الأدعية بالتشكيل الكامل وعدّاد الطواف والسعي — يعمل 100% بدون إنترنت" />
+  <meta name="theme-color" content="#3B2A22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="رفيق الحرم" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=6" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png?v=6" />
+  <link rel="stylesheet" href="./fonts.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP NATIVE APP BAR -->
+    <header class="top-bar">
+      <div class="top-right">
+        <button id="backBtn" class="icon-btn hidden" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="brand-wrap">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="6" y="6" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="6" y="6" width="16" height="16" rx="2.5" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="11" y="11" width="6" height="6" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <div>
+            <h1 id="topTitle" class="top-title">رفيق الحرم</h1>
+            <div id="topSub" class="top-sub">دليل العمرة والحج · يعمل بلا إنترنت</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="fontMinusBtn" class="ctrl-pill" dir="ltr" title="تصغير الخط" aria-label="تصغير الخط">A-</button>
+        <button id="fontPlusBtn" class="ctrl-pill" dir="ltr" title="تكبير الخط" aria-label="تكبير الخط">A+</button>
+        <button id="themeBtn" class="ctrl-pill ctrl-icon" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main id="appMain" class="app-main" aria-live="polite"></main>
+
+    <!-- BOTTOM 5-TAB NATIVE NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-tab active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.75v-6.25a2.75 2.75 0 0 0-5.5 0v6.25H4.5A1.5 1.5 0 0 1 3 20v-9.5z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-tab" data-tab="umrah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4"/><path d="M4 11l8 4 8-4"/><path d="M12 11v10"/></svg>
+        <span>العمرة</span>
+      </button>
+      <button class="nav-tab" data-tab="hajj">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6.5-11 4.5 7.5 2.8-4.5L21 19H3z"/><path d="M18.2 3.8a2.6 2.6 0 1 0 2.1 4 2.1 2.1 0 1 1-2.1-4z"/></svg>
+        <span>الحج</span>
+      </button>
+      <button class="nav-tab" data-tab="counter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <span>العدّاد</span>
+      </button>
+      <button class="nav-tab" data-tab="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span>أدواتي</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- IOS / INSTALL GUIDE MODAL -->
+  <div id="installModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>تثبيت التطبيق على هاتفك</h3>
+        <button id="closeInstallModal" class="close-btn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="installModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./icons.js?v=4"></script>
+  <script src="./data.js?v=4"></script>
+  <script src="./app.js?v=6"></script>
+</body>
+</html>
