@@ -126,7 +126,7 @@
       html += `
         <div class="install-banner">
           <div class="install-banner-lead">
-            <img src="./icons/icon-192.png?v=6" alt="أيقونة تطبيق رفيق الحرم" class="install-app-thumb" />
+            <img src="./icons/icon-192.png" alt="أيقونة تطبيق رفيق الحرم" class="install-app-thumb" />
             <div class="install-banner-text">
               <strong>ثبّت التطبيق على هاتفك</strong>
               للوصول السريع والعمل 100% بدون إنترنت
@@ -605,15 +605,25 @@
     if (state.tab === 'home') renderHome();
   });
 
-  // Register Offline Service Worker (auto-refresh once when an updated SW activates)
+  // Register Offline Service Worker immediately for fast offline readiness
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (hadController) location.reload();
     });
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then((reg) => {
+        if (reg.active && state.tab === 'home') {
+          topSub.textContent = 'دليل العمرة والحج · جاهز بلا إنترنت ✓';
+        }
+        return navigator.serviceWorker.ready;
+      })
+      .then(() => {
+        if (state.tab === 'home') {
+          topSub.textContent = 'دليل العمرة والحج · جاهز بلا إنترنت ✓';
+        }
+      })
+      .catch(() => {});
   }
 
   // Optional hash deep-link support (e.g. #umrah, #umrah/5, #hajj/8, #counter, #tools:checklist)

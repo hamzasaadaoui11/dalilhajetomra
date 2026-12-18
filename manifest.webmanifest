@@ -4,7 +4,7 @@
   "description": "دليل العمرة والحج خطوة بخطوة مع الأدعية بالتشكيل الكامل وعدّاد الطواف والسعي — يعمل 100% بدون إنترنت",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
